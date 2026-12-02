@@ -12,7 +12,9 @@ python script collects the data → stores it in sqlite → node/express api ser
 
 ## what you need
 
-A Google PageSpeed API key (free). Without one you get rate-limited pretty quick. The collector reads it from an env var called `PAGESPEED_API_KEY`.
+A Google PageSpeed API key (free). Without one you get rate-limited pretty quick. The collector reads it from an env var called `PAGESPEED_API_KEY` — `.env.example` shows the one variable you need, and the real key stays out of git (`.env` is ignored). Set it in your shell when you run the collector, like below.
+
+Changes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## run it
 
