@@ -88,7 +88,16 @@ def fetch_pagespeed(url: str, strategy: str) -> dict:
     api_key = os.environ.get("PAGESPEED_API_KEY")
     if api_key:
         params["key"] = api_key
-    resp = requests.get(PSI_ENDPOINT, params=params, timeout=120)
+    # google rate limits this api pretty easily, so if we get a 429
+    # wait a bit and try again instead of losing the whole run
+    for attempt in range(3):
+        resp = requests.get(PSI_ENDPOINT, params=params, timeout=120)
+        if resp.status_code != 429 or attempt == 2:
+            break
+        wait = 5 * (attempt + 1) ** 2  # 5s, then 20s
+        print(f"[pagespeed:{strategy}] got a 429, retrying in {wait}s",
+              file=sys.stderr)
+        time.sleep(wait)
     resp.raise_for_status()
     data = resp.json()
     lighthouse = data["lighthouseResult"]
